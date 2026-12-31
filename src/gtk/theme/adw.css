@@ -1,0 +1,1686 @@
+window { color: @window_fg_color; }
+.accent { color: @accent_color; }
+.success { color: @success_color; }
+.warning { color: @warning_color; }
+.error { color: @error_color; }
+.title-1 { font-size: var(--dtk-title-1-size); font-weight: 800; }
+.title-2 { font-size: var(--dtk-title-2-size); font-weight: 800; }
+.title-3 { font-size: var(--dtk-title-3-size); font-weight: 700; }
+.title-4 { font-size: var(--dtk-title-4-size); font-weight: 700; }
+.heading { font-size: var(--dtk-heading-size); font-weight: 700; }
+.body { font-size: var(--dtk-body-size); font-weight: 400; }
+.caption-heading { font-size: var(--dtk-caption-size); font-weight: 700; }
+.caption { font-size: var(--dtk-caption-size); font-weight: 400; opacity: 1.0; }
+.subtitle { font-size: 12px; font-weight: 400; opacity: 0.55; }
+.dim-label, .dimmed { opacity: 0.55; }
+.monospace, .numeric { font-family: monospace; }
+popover > contents {
+  background-color: @popover_bg_color;
+  color: @popover_fg_color;
+  border-width: 0;
+  border-radius: var(--dtk-popover-radius);
+  padding: var(--dtk-popover-padding);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 1px 3px 0 rgba(0, 0, 0, 0.12);
+}
+popover > arrow {
+  background-color: @popover_bg_color;
+  border: 1px solid @borders;
+}
+popover.menu > contents { padding: 6px; min-width: 120px; }
+popover.menu accelerator { margin-left: 12px; }
+popover.menu modelbutton {
+  background-color: transparent;
+  color: @popover_fg_color;
+  border-width: 0;
+  border-radius: 9px;
+  padding: 0 10px;
+  min-height: 32px;
+  min-width: 40px;
+}
+popover.menu modelbutton:hover, popover.menu modelbutton:selected { background-color: @dtk_row_hover; }
+popover.menu modelbutton:active { background-color: @dtk_row_active; }
+popover.menu modelbutton:focus { background-color: @dtk_row_hover; }
+popover.menu modelbutton:disabled { color: @insensitive_fg_color; }
+popover.menu modelbutton.title { color: @insensitive_fg_color; }
+popover.menu separator { background-color: @dtk_separator_bg; margin: 6px 0; min-height: 1px; }
+button {
+  background-color: @dtk_button_bg;
+  background-image: none;
+  color: @window_fg_color;
+  border: none;
+  border-radius: var(--dtk-control-radius);
+  padding: var(--dtk-control-padding-y) var(--dtk-control-padding-x);
+  min-width: var(--dtk-control-min-width);
+  min-height: var(--dtk-control-min-height);
+  font-weight: 700;
+}
+button.text-button { padding-left: var(--dtk-button-text-padding-x); padding-right: var(--dtk-button-text-padding-x); }
+button.image-button { padding-left: var(--dtk-button-image-padding-x); padding-right: var(--dtk-button-image-padding-x); min-width: var(--dtk-button-image-min-size); min-height: var(--dtk-control-min-height); }
+button.arrow-button > box, button.arrow-button.text-button > box { border-spacing: 4px; }
+button:hover { background-color: @dtk_button_hover; color: @window_fg_color; }
+button:active, button:checked { background-color: @dtk_button_active; color: @window_fg_color; }
+button:disabled { background-color: @dtk_button_disabled_bg; color: @insensitive_fg_color; }
+button.flat { background-color: transparent; border-style: none; border-color: transparent; color: @window_fg_color; }
+button.flat:hover { background-color: @dtk_button_flat_hover; }
+button.flat:active, button.flat:checked { background-color: @dtk_button_flat_active; }
+button.flat:disabled { background-color: transparent; border-style: none; color: @insensitive_fg_color; }
+button.suggested-action {
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
+}
+button.suggested-action:hover { background-color: @accent_bg_color; color: @accent_fg_color; }
+button.suggested-action:active, button.suggested-action:checked { background-color: @accent_bg_color; color: @accent_fg_color; }
+button.suggested-action:disabled { background-color: @dtk_button_disabled_bg; color: @insensitive_fg_color; }
+button.destructive-action {
+  background-color: @dtk_destructive_bg;
+  color: @dtk_destructive_fg;
+}
+button.destructive-action:hover { background-color: @dtk_destructive_hover; }
+button.destructive-action:active, button.destructive-action:checked { background-color: @dtk_destructive_active; }
+button.destructive-action.flat { background-color: transparent; border-style: none; color: @dtk_destructive_fg; }
+entry {
+  background-color: @dtk_entry_bg;
+  color: @view_fg_color;
+  border: 1px solid @dtk_entry_border;
+  border-radius: var(--dtk-entry-radius);
+  padding: 0px var(--dtk-entry-padding-x);
+  min-height: var(--dtk-entry-min-height);
+}
+entry:focus { border-color: @accent_bg_color; }
+entry:disabled { background-color: @dtk_button_disabled_bg; color: @insensitive_fg_color; border-color: @dtk_button_disabled_border; }
+entry.search {
+  background-color: @dtk_entry_bg;
+  color: @view_fg_color;
+  border: 1px solid @dtk_entry_border;
+  border-radius: var(--dtk-entry-radius);
+  padding: 0px var(--dtk-entry-padding-x);
+  min-height: var(--dtk-entry-min-height);
+}
+entry.search:focus { border-color: @accent_bg_color; }
+checkbutton { padding: 3px; border-radius: 9px; }
+checkbutton.text-button { padding: 4px; }
+switch {
+  background-color: @dtk_switch_track_bg;
+  border-color: @dtk_switch_track_border;
+  border-width: 0;
+  border-radius: 14px;
+  padding: 0;
+  min-width: 46px;
+  min-height: 26px;
+}
+switch:checked { background-color: @accent_bg_color; border-color: @accent_bg_color; }
+switch:disabled { background-color: @dtk_button_disabled_bg; }
+scale { padding: 12px; min-width: 10px; min-height: 10px; }
+progressbar {
+  background-color: @dtk_progress_trough_bg;
+  border-width: 0;
+  border-radius: 99px;
+  padding: 0;
+  min-width: 150px;
+  min-height: 8px;
+}
+separator { background-color: @dtk_separator_bg; }
+textview { background-color: transparent; color: @view_fg_color; border-width: 0; border-style: none; border-color: transparent; border-radius: 0; padding: 0; min-height: 0; }
+textview text { background-color: transparent; }
+frame { border: 1px solid @border_color; border-radius: 12px; background-color: transparent; }
+list { background-color: @view_bg_color; color: @view_fg_color; border-width: 0; border-radius: 0; padding: 0; }
+row, listboxrow { padding: 2px; }
+listview, columnview, columnview header, columnheader, cell, columnrow, listbase {
+  background-color: transparent;
+  border-width: 0;
+  padding: 0;
+}
+.columnview-row { padding: 0px; }
+row:hover, listboxrow:hover { background-color: @dtk_row_hover; }
+row:focus, listboxrow:focus { outline: 2px solid @accent_color; outline-offset: -2px; }
+row:selected, listboxrow:selected { background-color: @accent_bg_color; color: @accent_fg_color; }
+windowcontrols {
+  background-color: transparent;
+  color: @headerbar_fg_color;
+  border-width: 0;
+  padding: 0;
+  border-spacing: 3px;
+}
+windowcontrols > button.windowcontrol-button {
+  background-color: transparent;
+  background-image: none;
+  color: inherit;
+  border-style: none;
+  border-color: transparent;
+  box-shadow: none;
+  border-radius: 999px;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 5px;
+  margin: 0;
+  font-weight: 400;
+}
+windowcontrols > button.windowcontrol-button:hover, windowcontrols > button.windowcontrol-button:active, windowcontrols > button.windowcontrol-button:checked {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: none;
+  color: inherit;
+}
+windowcontrols > button.windowcontrol-button > image {
+  background-color: @dtk_windowcontrol_bg;
+  color: inherit;
+  border-radius: 999px;
+  padding: 4px;
+  -gtk-icon-size: 16px;
+}
+windowcontrols > button.windowcontrol-button:hover > image { background-color: @dtk_windowcontrol_hover; }
+windowcontrols > button.windowcontrol-button:active > image, windowcontrols > button.windowcontrol-button:checked > image { background-color: @dtk_windowcontrol_active; }
+windowcontrols > button.windowcontrol-button:disabled { opacity: 0.3; background-color: transparent; border-style: none; }
+headerbar {
+  background-color: @headerbar_bg_color;
+  color: @headerbar_fg_color;
+  border-width: 0;
+  padding: var(--dtk-headerbar-padding-y) var(--dtk-headerbar-padding-x) var(--dtk-headerbar-padding-y) var(--dtk-headerbar-padding-x);
+  min-height: var(--dtk-headerbar-min-height);
+  box-shadow: inset 0 -1px @headerbar_shade_color, inset 1px 0 @headerbar_border_color, inset -1px 0 @headerbar_border_color;
+}
+headerbar:backdrop { background-color: @headerbar_backdrop_color; }
+headerbar:backdrop label, headerbar:backdrop button, headerbar:backdrop menubutton { opacity: 0.5; }
+toolbarview > .top-bar headerbar, toolbarview > .bottom-bar headerbar { background-color: transparent; border-width: 0; min-height: var(--dtk-headerbar-min-height); box-shadow: none; }
+toolbarview > .top-bar, toolbarview > .bottom-bar { background-color: transparent; color: @headerbar_fg_color; }
+toolbarview > .top-bar.raised, toolbarview > .bottom-bar.raised { background-color: @headerbar_bg_color; color: @headerbar_fg_color; }
+toolbarview > .top-bar.raised:backdrop, toolbarview > .bottom-bar.raised:backdrop { background-color: @headerbar_backdrop_color; }
+toolbarview > .top-bar.raised { box-shadow: 0 1px @dtk_toolbar_shadow_color, 0 2px 4px @dtk_toolbar_shadow_color; }
+toolbarview > .bottom-bar.raised { box-shadow: 0 -1px @dtk_toolbar_shadow_color, 0 -2px 4px @dtk_toolbar_shadow_color; }
+toolbarview > .top-bar.raised.border { box-shadow: 0 1px @headerbar_darker_shade_color; }
+toolbarview > .bottom-bar.raised.border { box-shadow: 0 -1px @headerbar_darker_shade_color; }
+toolbarview > .top-bar.collapse-spacing, toolbarview > .bottom-bar.collapse-spacing { padding-top: 3px; padding-bottom: 3px; }
+toolbarview > .top-bar.collapse-spacing headerbar, toolbarview > .bottom-bar.collapse-spacing headerbar { padding-top: 3px; padding-bottom: 3px; min-height: 40px; }
+headerbar button.image-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):not(.windowcontrol-button), headerbar menubutton > button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):not(.windowcontrol-button), toolbarview > .top-bar button.image-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):not(.windowcontrol-button), toolbarview > .top-bar menubutton > button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):not(.windowcontrol-button) { background-color: transparent; background-image: none; border-style: none; border-color: transparent; box-shadow: none; color: @headerbar_fg_color; }
+headerbar button.image-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):not(.windowcontrol-button):hover, headerbar menubutton > button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):hover, toolbarview > .top-bar button.image-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):not(.windowcontrol-button):hover, toolbarview > .top-bar menubutton > button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):hover { background-color: @dtk_button_flat_hover; color: @headerbar_fg_color; }
+headerbar button.image-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):not(.windowcontrol-button):active, headerbar menubutton > button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):active, toolbarview > .top-bar button.image-button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):not(.windowcontrol-button):active, toolbarview > .top-bar menubutton > button:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):active { background-color: @dtk_button_flat_active; color: @headerbar_fg_color; }
+headerbar button.image-button:disabled:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):not(.windowcontrol-button), headerbar menubutton > button:disabled:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque), toolbarview > .top-bar button.image-button:disabled:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque):not(.windowcontrol-button), toolbarview > .top-bar menubutton > button:disabled:not(.raised):not(.suggested-action):not(.destructive-action):not(.opaque) { background-color: transparent; background-image: none; border-style: none; color: @headerbar_fg_color; opacity: 0.3; }
+windowtitle { min-height: 12px; }
+windowtitle .title, headerbar .title { padding-left: 12px; padding-right: 12px; font-weight: 700; font-size: 15px; }
+windowtitle .subtitle, headerbar .subtitle { padding-left: 12px; padding-right: 12px; font-size: 12px; font-weight: 400; opacity: 0.55; }
+banner {
+  background-color: @dtk_banner_bg;
+  color: @window_fg_color;
+  border-width: 0;
+  border-radius: 0;
+  padding: 6px;
+}
+banner .banner-title { font-weight: 700; font-size: 15px; }
+banner button { font-weight: 700; }
+bin, clamp, wrapbox, navigationpage, navigationview, navigationsplitview, overlaysplitview, viewstack, breakpointbin, multilayoutview, layoutslot, buttoncontent, viewswitcher, inline-view-switcher, carousel, toastoverlay {
+  background-color: transparent;
+  border-width: 0;
+  padding: 0;
+}
+.sidebar-pane {
+  background-color: @sidebar_bg_color;
+  color: @sidebar_fg_color;
+  border-width: 0;
+  padding: 0;
+}
+.content-pane {
+  background-color: @window_bg_color;
+  color: @window_fg_color;
+  border-width: 0;
+  padding: 0;
+}
+/* Nested split views use the secondary sidebar palette (libadwaita parity). */
+:not(.isolated) > .content-pane :not(.isolated) > .sidebar-pane,
+:not(.isolated) > .sidebar-pane :not(.isolated) > .content-pane {
+  background-color: @secondary_sidebar_bg_color;
+  color: @secondary_sidebar_fg_color;
+}
+.sidebar-pane .sidebar-pane {
+  background-color: transparent;
+  color: inherit;
+}
+statuspage {
+  background-color: transparent;
+  border-width: 0;
+  padding: 36px 12px;
+}
+statuspage .title { font-weight: 800; font-size: var(--dtk-title-1-size); }
+statuspage .description { opacity: 0.55; font-weight: 400; font-size: var(--dtk-body-size); }
+statuspage .icon { opacity: 0.55; }
+avatar { border-width: 0; }
+toggle-group {
+  background-color: @dtk_toggle_group_bg;
+  border-width: 0;
+  border-radius: 9px;
+  padding: 3px;
+}
+button.toggle {
+  background-color: transparent;
+  border-style: none;
+  border-color: transparent;
+  border-radius: 6px;
+  padding: 4px 8px;
+  min-width: 18px;
+  min-height: 20px;
+  font-weight: 700;
+}
+button.toggle:hover { background-color: @dtk_button_flat_hover; }
+button.toggle:active { background-color: @dtk_button_flat_active; }
+button.toggle:checked { background-color: @dtk_active_toggle_bg; color: @dtk_active_toggle_fg; border-color: transparent; }
+button.toggle:disabled { color: @insensitive_fg_color; }
+toggle-group.icons button.toggle { min-width: 34px; padding: 4px; }
+toggle-group.labels button.toggle { padding: 4px 8px; }
+toggle-group.both button.toggle { padding: 4px 8px; }
+.card { background-color: @card_bg_color; color: @card_fg_color; border-radius: var(--dtk-card-radius); box-shadow: 0 0 0 1px rgba(0, 0, 6, 0.03), 0 1px 3px 1px rgba(0, 0, 6, 0.07), 0 2px 6px 2px rgba(0, 0, 6, 0.03); }
+list.boxed-list {
+  background-color: @card_bg_color;
+  color: @card_fg_color;
+  border-width: 0;
+  border-radius: var(--dtk-card-radius);
+  padding: 0;
+}
+row.action-row, row.entry-row, row.switch-row, row.spin-row, row.combo-row {
+  background-color: transparent;
+  border-width: 0;
+  border-radius: 0;
+  padding: var(--dtk-row-padding-y) var(--dtk-row-padding-x);
+  min-height: var(--dtk-row-min-height);
+}
+.action-row-box { min-height: var(--dtk-row-min-height); }
+row.expander-row {
+  background-color: transparent;
+  border-width: 0;
+  border-radius: 0;
+  padding: 0;
+  min-height: 0;
+}
+.expander-row-box { min-height: 0; }
+.expander-row-header { padding: var(--dtk-row-padding-y) var(--dtk-row-padding-x); min-height: var(--dtk-row-min-height); }
+.expander-row-divider { background-color: @dtk_row_border; min-height: 1px; padding: 0; }
+.expander-row-list { background-color: @dtk_nested_row_bg; padding: 0; }
+row.action-row:hover, row.entry-row:hover, row.switch-row:hover, row.spin-row:hover, row.combo-row:hover { background-color: @dtk_row_hover; }
+row.action-row:active, row.entry-row:active, row.expander-row:active { background-color: @dtk_row_active; }
+row.expander-row.expanded button.expander-row-arrow { color: @accent_color; }
+row.action-row .title, row.spin-row .title, row.combo-row .title, row.switch-row .title { font-weight: 400; font-size: var(--dtk-body-size); }
+row.expander-row .title { font-weight: 400; font-size: var(--dtk-body-size); }
+row.action-row .subtitle, row.expander-row .subtitle, row.spin-row .subtitle, row.combo-row .subtitle, row.switch-row .subtitle { font-size: var(--dtk-caption-size); opacity: 0.55; }
+row.entry-row .entry-row-title { font-size: var(--dtk-caption-size); opacity: 0.55; }
+row.entry-row entry, row.spin-row spinbutton {
+  background-color: transparent;
+  border-style: none;
+  border-color: transparent;
+  padding: 0px;
+  min-height: 18px;
+  min-width: 0;
+}
+row.entry-row entry:focus, row.spin-row spinbutton:focus { border-style: none; }
+row.combo-row dropdown {
+  background-color: transparent;
+  border-style: none;
+  border-color: transparent;
+  padding: 0px 1px;
+  min-height: 22px;
+  min-width: 1px;
+}
+row.combo-row dropdown:focus { border-style: none; }
+button.apply-button, button.expander-row-arrow { padding: 4px 8px; min-width: 0; min-height: 0; border-radius: 6px; }
+row.button-row { background-color: transparent; border-width: 0; border-radius: 0; padding: 2px 14px; min-height: 44px; }
+row.button-row:hover { background-color: @dtk_row_hover; }
+row.button-row .title { font-weight: 700; }
+buttoncontent label { font-weight: 700; }
+row.expander-row .expander-row-child { background-color: transparent; border-width: 0; border-radius: 0; padding: 2px; }
+.preferences-group-header { padding: 0; min-height: 34px; }
+.preferences-page-content { padding: 24px 12px; }
+preferencespage { background-color: transparent; }
+box.preferences-dialog, box.shortcuts-dialog, box.about, box.alert-dialog {
+  background-color: @dialog_bg_color;
+  color: @dialog_fg_color;
+  border: 1px solid @border_color;
+  border-radius: 12px;
+  padding: 0;
+  box-shadow: 0 0 14px 2px rgba(0, 0, 6, 0.03), 0 0 5px 2px rgba(0, 0, 6, 0.10), 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+centerbox.preferences-dialog-header, centerbox.shortcuts-dialog-header { padding: 6px 12px; min-height: 46px; }
+box.preferences-dialog-header, box.shortcuts-dialog-header { padding: 8px 12px; }
+.preferences-dialog-header .title, .shortcuts-dialog-header .title { font-weight: 700; font-size: 15px; padding-left: 12px; padding-right: 12px; }
+button.dialog-close-button { border-radius: 999px; min-width: 24px; min-height: 24px; padding: 5px; }
+button.dialog-close-button > image { background-color: @dtk_windowcontrol_bg; border-radius: 999px; padding: 4px; -gtk-icon-size: 16px; }
+button.dialog-close-button:hover > image { background-color: @dtk_windowcontrol_hover; }
+button.dialog-close-button:active > image { background-color: @dtk_windowcontrol_active; }
+box.alert-dialog { padding: 18px; }
+box.alert-dialog .alert-dialog-heading { font-weight: 700; }
+box.message-dialog { padding: 18px; }
+dialog > * { background-color: @dialog_bg_color; color: @dialog_fg_color; border: 1px solid @border_color; border-radius: 12px; box-shadow: 0 0 14px 2px rgba(0, 0, 6, 0.03), 0 0 5px 2px rgba(0, 0, 6, 0.10), 0 0 0 1px rgba(0, 0, 0, 0.05); }
+dialog.bottom-sheet { background-color: @dialog_bg_color; color: @dialog_fg_color; border: 1px solid @border_color; border-radius: 12px; }
+dialog.bottom-sheet > * { background-color: transparent; background-image: none; border-style: none; border-width: 0; border-radius: 0; box-shadow: none; }
+box.about.about-window { background-color: transparent; border-style: none; border-width: 0; border-radius: 0; box-shadow: none; }
+box.about headerbar { color: @dialog_fg_color; }
+box.about scrolledwindow, box.about clamp, box.about .about-main-content { background-color: transparent; }
+button.app-version { background-color: @dtk_button_flat_hover; background-image: none; color: @accent_color; border-style: none; border-color: transparent; border-radius: 999px; padding: 3px 18px; min-height: 0; font-weight: 700; }
+button.app-version:hover { background-color: @dtk_button_flat_active; }
+box.about .about-developer { font-size: 15px; }
+box.shortcuts-dialog-content { padding: 12px; }
+box.shortcut-row { padding: 8px 10px; border-radius: 8px; }
+label.shortcut-accelerator { background-color: @dtk_keycap_bg; border: 1px solid @border_color; border-radius: 6px; padding: 2px 6px; font-family: monospace; }
+box.toast {
+  background-color: @dtk_toast_bg;
+  color: @dtk_toast_fg;
+  border: 1px solid @dtk_toast_border;
+  border-radius: 12px;
+  padding: 8px 12px;
+  min-height: 40px;
+}
+box.toast button { padding: 4px 10px; min-width: 0; min-height: 0; border-radius: 999px; }
+box.toast .toast-title { font-weight: 500; }
+viewswitcherbar, .viewswitcher-bar { background-color: @headerbar_bg_color; color: @headerbar_fg_color; padding: 4px 8px; }
+keyboard, .keyboard {
+  background-color: @dtk_keyboard_bg;
+  color: @dtk_key_fg;
+  border-width: 0;
+  border-top: 1px solid @dtk_keyboard_border;
+  border-radius: 0;
+  padding: 0;
+}
+keyboard-row, .keyboard-row {
+  background-color: transparent;
+  border-width: 0;
+  padding: 0;
+}
+keyboard-key, .keyboard-key {
+  background-color: @dtk_key_bg;
+  color: @dtk_key_fg;
+  background-image: none;
+  border: 1px solid @dtk_key_border;
+  border-radius: 8px;
+  padding: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+keyboard-key:hover, .keyboard-key:hover { background-color: @dtk_key_hover; background-image: none; }
+keyboard-key:active, .keyboard-key:active { background-color: @dtk_key_active; background-image: none; }
+keyboard-key:checked, .keyboard-key:checked {
+  background-color: @dtk_key_checked_bg;
+  color: @dtk_key_checked_fg;
+  border-color: @dtk_key_checked_bg;
+}
+keyboard-key.keyboard-key-special, .keyboard-key.keyboard-key-special {
+  background-color: @dtk_key_special_bg;
+  color: @dtk_key_special_fg;
+  font-size: 13px;
+  font-weight: 600;
+}
+keyboard-key.keyboard-key-special:checked, .keyboard-key.keyboard-key-special:checked {
+  background-color: @dtk_key_checked_bg;
+  color: @dtk_key_checked_fg;
+  border-color: @dtk_key_checked_bg;
+}
+keyboard-key.keyboard-key-special:active, .keyboard-key.keyboard-key-special:active {
+  background-color: @dtk_key_active;
+  color: @dtk_key_special_fg;
+}
+keyboard-alt-popup, .keyboard-alt-popup {
+  background-color: @dtk_keyboard_popup_bg;
+  color: @dtk_keyboard_chip_fg;
+  border: 1px solid @dtk_keyboard_popup_border;
+  border-radius: 10px;
+  padding: 0;
+}
+label.keyboard-chip, .keyboard-chip {
+  background-color: @dtk_keyboard_chip_bg;
+  color: @dtk_keyboard_chip_fg;
+  border: 1px solid @dtk_key_border;
+  border-radius: 8px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+label.keyboard-chip:checked, .keyboard-chip:checked {
+  background-color: @dtk_key_checked_bg;
+  color: @dtk_key_checked_fg;
+  border-color: @dtk_key_checked_bg;
+}
+
+/* Navigation sidebar rows (libadwaita-compatible pill highlight). */
+.navigation-sidebar {
+  background-color: transparent;
+  color: inherit;
+  padding-top: 6px;
+  padding-bottom: 4px;
+}
+.navigation-sidebar > row {
+  border-radius: 9px;
+  min-height: 36px;
+  padding: 0 8px;
+  margin: 0 6px 2px;
+}
+.navigation-sidebar > row:hover {
+  background-color: @dtk_sidebar_hover;
+}
+.navigation-sidebar > row:active {
+  background-color: @dtk_sidebar_active;
+}
+.navigation-sidebar > row:selected {
+  background-color: @dtk_sidebar_selected;
+  color: inherit;
+}
+.navigation-sidebar > row:selected:hover {
+  background-color: @dtk_sidebar_selected_hover;
+}
+.navigation-sidebar > row:selected:active {
+  background-color: @dtk_sidebar_selected_active;
+}
+.navigation-sidebar > row:focus {
+  outline: none;
+}
+
+/* libadwaita-compatible common button/entry/style classes. */
+button.pill, button.large-button {
+  border-radius: 9999px;
+  padding: 10px 32px;
+}
+button.circular {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 9999px;
+}
+button.circular > label, button.circular > image { padding: 0; }
+button.image-text-button {
+  padding-left: 9px;
+  padding-right: 9px;
+}
+button.image-text-button > box { border-spacing: 4px; }
+button.image-text-button > box > label { padding-left: 2px; padding-right: 2px; }
+button.opaque {
+  background-color: @dtk_opaque_button_bg;
+  background-image: none;
+  color: @window_fg_color;
+  box-shadow: none;
+}
+button.opaque:hover { background-color: @dtk_opaque_button_hover; }
+button.opaque:active, button.opaque:checked { background-color: @dtk_opaque_button_active; }
+button.opaque:disabled { background-color: @dtk_button_disabled_bg; color: @insensitive_fg_color; }
+button.suggested-action.flat {
+  background-color: transparent;
+  background-image: none;
+  border-style: none;
+  border-color: transparent;
+  color: @accent_color;
+}
+button.suggested-action.flat:hover { background-color: @dtk_button_flat_hover; color: @accent_color; }
+button.suggested-action.flat:active, button.suggested-action.flat:checked { background-color: @dtk_button_flat_active; color: @accent_color; }
+button.destructive-action.flat:hover { background-color: @dtk_button_flat_hover; }
+button.destructive-action.flat:active, button.destructive-action.flat:checked { background-color: @dtk_button_flat_active; }
+button.link, button.link:hover, button.link:active, button.link:checked {
+  background-color: transparent;
+  background-image: none;
+  border-style: none;
+  border-color: transparent;
+  color: @accent_color;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  font-weight: inherit;
+}
+button.link:disabled { color: @insensitive_fg_color; }
+link { color: @accent_color; }
+entry.flat, entry.flat:focus {
+  background-color: transparent;
+  border-style: none;
+  border-color: transparent;
+  padding: 2px;
+  min-height: 0;
+}
+entry.pill, entry.search.pill { border-radius: 9999px; padding-left: 14px; padding-right: 14px; }
+spinbutton.pill { border-radius: 9999px; padding-left: 14px; padding-right: 14px; }
+dropdown.pill { border-radius: 9999px; padding-left: 16px; padding-right: 16px; }
+dropdown.flat, dropdown.flat:focus {
+  background-color: transparent;
+  border-style: none;
+  border-color: transparent;
+  padding: 2px 1px;
+  min-height: 0;
+}
+menubutton.pill > button { border-radius: 9999px; padding: 10px 32px; }
+menubutton.circular > button { min-width: 34px; min-height: 34px; padding: 0; border-radius: 9999px; }
+toggle-group.flat { background-color: transparent; padding: 0; }
+toggle-group.pill { border-radius: 9999px; }
+toggle-group.pill > button.toggle { border-radius: 9999px; }
+list.boxed-list-separate {
+  background-color: @card_bg_color;
+  color: @card_fg_color;
+  border-width: 0;
+  border-radius: 12px;
+  padding: 0;
+}
+label.separator { opacity: 0.55; }
+separator.spacer { background-color: transparent; }
+separator.spacer.horizontal { min-width: 12px; }
+separator.spacer.vertical { min-height: 12px; }
+
+/* Linked controls: only the outer corners of the group are rounded. */
+.linked:not(.vertical) > button:not(:first-child),
+.linked:not(.vertical) > togglebutton:not(:first-child),
+.linked:not(.vertical) > menubutton:not(:first-child) > button,
+.linked:not(.vertical) > dropdown:not(:first-child) > button,
+.linked:not(.vertical) > entry:not(:first-child),
+.linked:not(.vertical) > spinbutton:not(:first-child) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  margin-left: -1px;
+}
+.linked:not(.vertical) > button:not(:last-child),
+.linked:not(.vertical) > togglebutton:not(:last-child),
+.linked:not(.vertical) > menubutton:not(:last-child) > button,
+.linked:not(.vertical) > dropdown:not(:last-child) > button,
+.linked:not(.vertical) > entry:not(:last-child),
+.linked:not(.vertical) > spinbutton:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.linked.vertical > button:not(:first-child),
+.linked.vertical > togglebutton:not(:first-child),
+.linked.vertical > menubutton:not(:first-child) > button,
+.linked.vertical > dropdown:not(:first-child) > button,
+.linked.vertical > entry:not(:first-child),
+.linked.vertical > spinbutton:not(:first-child) {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  margin-top: -1px;
+}
+.linked.vertical > button:not(:last-child),
+.linked.vertical > togglebutton:not(:last-child),
+.linked.vertical > menubutton:not(:last-child) > button,
+.linked.vertical > dropdown:not(:last-child) > button,
+.linked.vertical > entry:not(:last-child),
+.linked.vertical > spinbutton:not(:last-child) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* ==================================================================
+ * libadwaita 1.10 style-class parity + compact density (Adwaita theme)
+ * ================================================================== */
+
+:root {
+  --dtk-root-font-size: 1rem;
+  --dtk-control-radius: 0.6rem;
+  --dtk-control-padding-y: 0.33333rem;
+  --dtk-control-padding-x: 0.66667rem;
+  --dtk-control-min-height: 1.6rem;
+  --dtk-button-text-padding-x: 1.13333rem;
+  --dtk-button-image-padding-x: 0.33333rem;
+  --dtk-button-image-min-size: 1.6rem;
+  --dtk-entry-radius: 0.6rem;
+  --dtk-entry-min-height: 2.26667rem;
+  --dtk-entry-padding-x: 0.6rem;
+  --dtk-spin-min-width: 4rem;
+  --dtk-spin-min-height: 2.26667rem;
+  --dtk-spin-padding-y: 0.26667rem;
+  --dtk-spin-padding-x: 0.53333rem;
+  --dtk-dropdown-min-height: 2.26667rem;
+  --dtk-row-padding-y: 0.13333rem;
+  --dtk-row-padding-x: 0.93333rem;
+  --dtk-row-min-height: 3.6rem;
+  --dtk-card-radius: 0.8rem;
+  --dtk-headerbar-min-height: 3.13333rem;
+  --dtk-headerbar-padding-y: 0.4rem;
+  --dtk-headerbar-padding-x: 0.46667rem;
+  --dtk-tab-min-height: 1.73333rem;
+  --dtk-tab-padding: 0.26667rem;
+  --dtk-tabbar-min-height: 2.4rem;
+  --dtk-tab-radius: 0.6rem;
+  --dtk-popover-radius: 0.8rem;
+  --dtk-popover-padding: 0.4rem;
+  --dtk-dialog-radius: 1rem;
+  --dtk-alert-dialog-radius: 1.2rem;
+  --dtk-toolbar-padding: 0.4rem;
+  --dtk-spacing: 0.4rem;
+  --dtk-sidebar-row-min-height: 2.4rem;
+  --dtk-switch-min-width: 3.06667rem;
+  --dtk-switch-min-height: 1.73333rem;
+  --dtk-progress-min-width: 10rem;
+  --dtk-progress-min-height: 0.53333rem;
+  --dtk-title-1-size: 1.8rem;
+  --dtk-title-2-size: 1.33333rem;
+  --dtk-title-3-size: 1.33333rem;
+  --dtk-title-4-size: 1.13333rem;
+  --dtk-heading-size: 1rem;
+  --dtk-body-size: 1rem;
+  --dtk-caption-size: 0.8rem;
+  --dtk-small-font-size: 82%;
+  font-size: var(--dtk-root-font-size);
+}
+:root.compact, window.compact, .compact {
+  --dtk-root-font-size: 0.8rem;
+  --dtk-control-radius: 0.33333rem;
+  --dtk-control-padding-y: 0.08333rem;
+  --dtk-control-padding-x: 0.33333rem;
+  --dtk-control-min-height: 1.5rem;
+  --dtk-control-min-width: 1.16667rem;
+  --dtk-button-text-padding-x: 0.66667rem;
+  --dtk-button-image-padding-x: 0.16667rem;
+  --dtk-button-image-min-size: 1.5rem;
+  --dtk-entry-radius: 0.33333rem;
+  --dtk-entry-min-height: 2rem;
+  --dtk-entry-padding-x: 0.41667rem;
+  --dtk-spin-min-width: 3.16667rem;
+  --dtk-spin-min-height: 2rem;
+  --dtk-spin-padding-y: 0.08333rem;
+  --dtk-spin-padding-x: 0.33333rem;
+  --dtk-dropdown-min-height: 2rem;
+  --dtk-row-padding-y: 0.08333rem;
+  --dtk-row-padding-x: 0.5rem;
+  --dtk-row-min-height: 2.83333rem;
+  --dtk-card-radius: 0.58333rem;
+  --dtk-headerbar-min-height: 2.66667rem;
+  --dtk-headerbar-padding-y: 0.16667rem;
+  --dtk-headerbar-padding-x: 0.33333rem;
+  --dtk-tab-min-height: 1.5rem;
+  --dtk-tab-padding: 0.16667rem;
+  --dtk-tabbar-min-height: 2.16667rem;
+  --dtk-tab-radius: 0.33333rem;
+  --dtk-popover-radius: 0.66667rem;
+  --dtk-popover-padding: 0.25rem;
+  --dtk-dialog-radius: 1rem;
+  --dtk-alert-dialog-radius: 1rem;
+  --dtk-toolbar-padding: 0.25rem;
+  --dtk-spacing: 0.25rem;
+  --dtk-sidebar-row-min-height: 2.16667rem;
+  --dtk-switch-min-width: 3rem;
+  --dtk-switch-min-height: 1.66667rem;
+  --dtk-progress-min-width: 6.66667rem;
+  --dtk-progress-min-height: 0.25rem;
+  --dtk-title-1-size: 1.66667rem;
+  --dtk-title-2-size: 1.33333rem;
+  --dtk-title-3-size: 1.33333rem;
+  --dtk-title-4-size: 1.16667rem;
+  --dtk-heading-size: 1.08333rem;
+  --dtk-body-size: 1rem;
+  --dtk-caption-size: 0.83333rem;
+  --dtk-small-font-size: 80%;
+  font-size: var(--dtk-root-font-size);
+}
+
+/* Inspector / preview structural classes */
+.accent-color-row color {
+  min-width: 16px;
+  min-height: 16px;
+  border-radius: 16px;
+}
+.accent-color-row color:disabled {
+  opacity: 0.5;
+}
+.adaptive-preview .device-view {
+  background-color: @dtk_device_preview_bg;
+  color: @dtk_device_preview_fg;
+  border-radius: 12px;
+}
+.adaptive-mode-flat {
+  background-color: transparent;
+  border-width: 0;
+  box-shadow: none;
+}
+
+/* Infobar action / tree dndtarget before/after edges */
+infobar.action:hover > revealer > box {
+  background-color: @dtk_row_hover;
+}
+infobar.action:active > revealer > box {
+  background-color: @dtk_row_active;
+}
+.action:not(infobar) {
+  padding: var(--dtk-control-padding-y) var(--dtk-control-padding-x);
+}
+.after {
+  border-top-style: none;
+}
+.before {
+  border-bottom-style: none;
+}
+
+/* AdwEntryRow / AdwSpinRow / AdwComboRow / AdwExpanderRow / AdwActionRow */
+row.entry, row.spin, row.combo, row.expander, row.action-row, row.entry-row, row.spin-row, row.combo-row, row.switch-row {
+  background-color: transparent;
+  border-width: 0;
+}
+row.entry > box.header, row.entry-row > box.header {
+  border-spacing: 0;
+  margin-left: 6px;
+  margin-right: 6px;
+  min-height: var(--dtk-row-min-height);
+}
+row.entry > box.header > .editable-area {
+  padding: 0 6px;
+}
+row.entry > box.header > .editable-area > .edit-icon,
+row.entry > box.header > .editable-area > .indicator {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 5px;
+}
+row.entry > box.header > .editable-area > .edit-icon:dir(ltr),
+row.entry > box.header > .editable-area > .indicator:dir(ltr),
+row.entry > box.header > .editable-area > .apply-button:dir(ltr) {
+  margin-left: 6px;
+}
+row.entry > box.header > .editable-area > .edit-icon:dir(rtl),
+row.entry > box.header > .editable-area > .indicator:dir(rtl),
+row.entry > box.header > .editable-area > .apply-button:dir(rtl) {
+  margin-right: 6px;
+}
+row.entry > box.header > .editable-area > .edit-icon:disabled {
+  opacity: 0.5;
+}
+row.entry > box.header > .editable-area > .indicator {
+  opacity: 0.7;
+}
+row.entry > box.header > .prefixes:dir(ltr) {
+  margin-left: 6px;
+}
+row.entry > box.header > .suffixes:dir(ltr) {
+  margin-right: 6px;
+}
+row.entry:disabled text {
+  opacity: 0.55;
+}
+row.entry:disabled .dimmed, row.entry:disabled .subtitle {
+  opacity: 1;
+}
+row.entry.focused, row.spin.focused {
+  outline: 2px solid @dtk_accent_bg;
+  outline-offset: -2px;
+}
+row.spin spinbutton {
+  background-color: transparent;
+  border-style: none;
+  padding: 0;
+  min-height: 18px;
+  min-width: 0;
+}
+row.spin spinbutton > button.image-button.up,
+row.spin spinbutton > button.image-button.down {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 2px;
+  border-radius: 999px;
+  margin: 4px 2px;
+}
+row.combo listview.inline {
+  background-color: transparent;
+  border-style: none;
+  color: inherit;
+}
+row.combo .combo-searchbar, .combo-searchbar {
+  margin: var(--dtk-popover-padding);
+}
+row.expander > box > list, row.expander-row .expander-row-list {
+  background-color: transparent;
+  color: inherit;
+}
+row.expander list.nested {
+  background-color: @dtk_nested_row_bg;
+  color: inherit;
+}
+row.expander list.nested > row {
+  border-bottom: 1px solid @dtk_row_border;
+}
+row.expander:checked button.expander-row-arrow,
+row.expander-row.expanded button.expander-row-arrow {
+  color: @accent_color;
+}
+row.expander:disabled button.expander-row-arrow {
+  opacity: 0.55;
+}
+row.property > box.header > box.title > .title {
+  font-size: var(--dtk-caption-size);
+  opacity: 0.55;
+}
+row.property > box.header > box.title > .subtitle {
+  font-size: var(--dtk-body-size);
+  opacity: 1;
+}
+
+/* Boxed lists, preferences groups */
+list.boxed-list, .boxed-list {
+  background-color: @card_bg_color;
+  color: @card_fg_color;
+  border-width: 0;
+  border-radius: var(--dtk-card-radius);
+  padding: 0;
+}
+list.boxed-list > row, .boxed-list > row {
+  border-bottom: 1px solid @dtk_row_border;
+}
+list.boxed-list > row:first-child, .boxed-list > row:first-child {
+  border-top-left-radius: var(--dtk-card-radius);
+  border-top-right-radius: var(--dtk-card-radius);
+}
+list.boxed-list > row:last-child, .boxed-list > row:last-child {
+  border-bottom-left-radius: var(--dtk-card-radius);
+  border-bottom-right-radius: var(--dtk-card-radius);
+}
+list.boxed-list > row:hover, .boxed-list > row:hover {
+  background-color: @dtk_row_hover;
+}
+list.boxed-list-separate > row {
+  background-color: @card_bg_color;
+  color: @card_fg_color;
+  border-width: 0;
+  border-radius: var(--dtk-card-radius);
+  margin-bottom: 12px;
+}
+preferencesgroup > box.single-line, box.single-line {
+  min-height: 34px;
+}
+preferencesgroup > box.header:not(.single-line) {
+  margin-bottom: 6px;
+}
+preferencesgroup > box.labels {
+  border-spacing: 6px;
+}
+.preferences-group-header {
+  min-height: 34px;
+}
+.preferences-page-content {
+  padding: 24px 12px;
+}
+
+/* AdwDialog / AdwMessageDialog / AdwAlertDialog details */
+.body-scrolled-window scrollbar.vertical {
+  padding-top: 6px;
+}
+.body-scrolled-window > viewport {
+  border-top-left-radius: var(--dtk-dialog-radius);
+  border-top-right-radius: var(--dtk-dialog-radius);
+}
+dialog.bottom-sheet.inert, .inert {
+  opacity: 0.5;
+}
+.dialog-action-box {
+  background-color: @view_bg_color;
+  color: @view_fg_color;
+  border-width: 0;
+  padding: 6px;
+}
+dialog.bottom-sheet:not(.narrow) {
+  border-radius: var(--dtk-dialog-radius);
+}
+.flush-left {
+  margin-left: 0;
+}
+.flush-right {
+  margin-right: 0;
+}
+messagedialog .message-area, .messagedialog .message-area,
+dialog.alert .message-area {
+  padding-top: 24px;
+  padding-bottom: 8px;
+  border-spacing: 12px;
+}
+messagedialog .response-area, dialog.alert .response-area {
+  padding: 18px;
+  padding-top: 10px;
+  border-spacing: 8px;
+}
+.has-heading.has-body > .child {
+  margin-top: 6px;
+}
+.heading-bin, .body, .child {
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+/* Sidebars secondary pane nesting */
+:not(.isolated) > .content-pane :not(.isolated) > .sidebar-pane,
+:not(.isolated) > .sidebar-pane :not(.isolated) > .content-pane {
+  background-color: @secondary_sidebar_bg_color;
+  color: @secondary_sidebar_fg_color;
+}
+.sidebar-pane .sidebar-pane {
+  background-color: transparent;
+  color: inherit;
+}
+.sidebar-pane > .navigation-sidebar {
+  padding-top: var(--dtk-spacing);
+  padding-bottom: var(--dtk-spacing);
+}
+.navigation-sidebar > row {
+  min-height: var(--dtk-sidebar-row-min-height);
+}
+.navigation-sidebar > .header > box {
+  margin: var(--dtk-spacing);
+}
+.navigation-sidebar > .header.first > box > .heading {
+  margin-top: 0;
+}
+.navigation-sidebar > .header > box > .heading {
+  margin: 6px;
+}
+box.end, .end {
+  padding: 4px;
+}
+.shell-top-bar, .shell-bottom-bar {
+  background-color: @headerbar_bg_color;
+  color: @headerbar_fg_color;
+  border-width: 0;
+}
+
+/* AdwTabView / AdwTabBar structural classes */
+tabbar .box .start-action, tabbar .box .end-action {
+  padding: 6px 5px;
+}
+tabbar .box .start-action:dir(ltr), tabbar .box .end-action:dir(rtl) {
+  padding-right: 0;
+}
+tabbar .box .start-action:dir(rtl), tabbar .box .end-action:dir(ltr) {
+  padding-left: 0;
+}
+tabbar.vertical tab, tabbox tab, tabbar tab {
+  min-height: var(--dtk-tab-min-height);
+  padding: var(--dtk-tab-padding);
+  border-radius: var(--dtk-tab-radius);
+}
+tabbar tab:selected {
+  background-color: @dtk_sidebar_selected;
+  color: inherit;
+}
+tabbar tab:selected:hover, tabbar tab:selected.keyboard-activating {
+  background-color: @dtk_sidebar_selected_hover;
+}
+tabbar tab:selected:active {
+  background-color: @dtk_sidebar_selected_active;
+}
+tabbar tab.hidden, tabbox > separator.hidden, separator.hidden {
+  opacity: 0;
+}
+tabbar .tab-unpin-icon {
+  margin: 6px;
+  min-width: 24px;
+  min-height: 24px;
+}
+tabbar .new-tab-button, taboverview .new-tab-button {
+  margin: 12px;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 999px;
+}
+tabthumbnail.pinned .card {
+  background-color: @thumbnail_bg_color;
+  color: @thumbnail_fg_color;
+}
+tabthumbnail .icon-title-box {
+  border-spacing: 6px;
+}
+tabthumbnail .needs-attention > widget {
+  background-color: @accent_color;
+  min-width: 10px;
+  min-height: 10px;
+  border-radius: 999px;
+}
+tabbar tabbutton label.small {
+  font-size: 8px;
+}
+toolbarview > .top-bar, toolbarview > .bottom-bar {
+  color: @headerbar_fg_color;
+}
+toolbarview > .top-bar headerbar, toolbarview > .bottom-bar headerbar {
+  min-height: 40px;
+}
+toolbarview > .top-bar .collapse-spacing, toolbarview > .bottom-bar .collapse-spacing {
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+toolbarview > .top-bar.raised.border, toolbarview > .bottom-bar.raised.border {
+  border-color: @headerbar_darker_shade_color;
+}
+
+/* Compact Adw rows, sidebars, tabs, dialogs, toolbars */
+.compact row.action-row, .compact row.entry-row, .compact row.switch-row,
+.compact row.spin-row, .compact row.combo-row,
+.compact row.action-row.expander-row, .compact row.expander-row {
+  padding: var(--dtk-row-padding-y) var(--dtk-row-padding-x);
+  min-height: var(--dtk-row-min-height);
+}
+.compact .expander-row-header {
+  padding: var(--dtk-row-padding-y) var(--dtk-row-padding-x);
+  min-height: var(--dtk-row-min-height);
+}
+.compact row.action-row .title, .compact row.entry-row .title, .compact row.expander-row .title {
+  font-size: var(--dtk-body-size);
+}
+.compact row.action-row .subtitle, .compact row.entry-row .subtitle, .compact row.expander-row .subtitle {
+  font-size: var(--dtk-caption-size);
+}
+row.action-row.compact, row.entry-row.compact, row.switch-row.compact,
+row.spin-row.compact, row.combo-row.compact, row.expander-row.compact {
+  padding: 1px 8px;
+  min-height: 40px;
+}
+row.action-row.compact .title, row.entry-row.compact .title, row.expander-row.compact .title {
+  font-size: 13px;
+}
+row.action-row.compact .subtitle, row.entry-row.compact .subtitle, row.expander-row.compact .subtitle {
+  font-size: 11px;
+}
+.compact .expander-row-header, .expander-row-header.compact {
+  padding: 1px 8px;
+  min-height: 40px;
+}
+.compact .entry-row-title {
+  font-size: var(--dtk-caption-size);
+}
+.compact row.entry > box.header > .editable-area {
+  padding: 0 4px;
+}
+.compact .navigation-sidebar > row {
+  min-height: var(--dtk-sidebar-row-min-height);
+  padding: 0 6px;
+  margin-bottom: 1px;
+}
+.compact tabbar tab {
+  min-height: var(--dtk-tab-min-height);
+  padding: var(--dtk-tab-padding);
+  border-radius: var(--dtk-tab-radius);
+}
+.compact tabbar .box .start-action, .compact tabbar .box .end-action {
+  padding: 2px;
+}
+.compact toolbarview > .top-bar, .compact toolbarview > .bottom-bar {
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.compact toolbarview > .top-bar headerbar, .compact toolbarview > .bottom-bar headerbar {
+  min-height: var(--dtk-headerbar-min-height);
+  padding-top: var(--dtk-headerbar-padding-y);
+  padding-bottom: var(--dtk-headerbar-padding-y);
+}
+.compact box.toast {
+  padding: 3px 8px;
+  min-height: 26px;
+  border-radius: 999px;
+}
+.compact box.alert-dialog, .compact box.message-dialog,
+.compact box.preferences-dialog, .compact box.shortcuts-dialog {
+  padding: 8px;
+}
+.compact .preferences-page-content {
+  padding: 8px 6px;
+}
+.compact statuspage {
+  padding: 8px 6px;
+}
+.compact statuspage .title {
+  font-size: var(--dtk-title-2-size);
+}
+.compact statuspage .description {
+  font-size: var(--dtk-body-size);
+}
+.compact button.dialog-close-button {
+  min-width: 20px;
+  min-height: 20px;
+  padding: 3px;
+}
+.compact button.apply-button, .compact button.expander-row-arrow {
+  padding: 2px 5px;
+  border-radius: 5px;
+}
+.compact .title-box {
+  border-spacing: 2px;
+}
+.compact .shortcut-row {
+  padding: 3px 6px;
+  min-height: 26px;
+}
+.compact .server-list-button, .compact .sidebar-button {
+  min-width: 22px;
+  min-height: 22px;
+}
+.compact .emoji-toolbar > button {
+  min-width: 26px;
+  min-height: 26px;
+}
+.compact .dropdown-searchbar, .compact .combo-searchbar, .compact .emoji-searchbar {
+  padding: 4px;
+}
+.compact .message-area {
+  padding: 14px 10px 6px 10px;
+  border-spacing: 8px;
+}
+.compact .response-area {
+  padding: 8px 10px 10px 10px;
+  border-spacing: 6px;
+}
+.compact .device-view {
+  padding: 6px;
+  border-radius: 8px;
+}
+
+/* Explicit small variants (mirrors base.css; kept here so the Adwaita theme
+ * rules above cannot override their geometry). */
+button.small, .small {
+  font-size: var(--dtk-small-font-size);
+}
+button.small, button.small-button, .small-button {
+  min-width: 20px;
+  min-height: 20px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: var(--dtk-small-font-size);
+}
+button.image-button.small, button.circular.small {
+  min-width: 22px;
+  min-height: 22px;
+  padding: 1px;
+}
+menubutton.small > button, dropdown.small {
+  min-height: 22px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: var(--dtk-small-font-size);
+}
+entry.small, spinbutton.small {
+  min-height: 24px;
+  padding-top: 1px;
+  padding-bottom: 1px;
+  font-size: var(--dtk-small-font-size);
+}
+entry.small.search {
+  min-height: 24px;
+}
+tabbutton label.small {
+  font-size: 8px;
+}
+
+/* ==================================================================
+ * Compact density refinements (applies to any window carrying .compact,
+ * including the automatic <=320x240 / <=360h surfaces).  Values are in
+ * rem/em relative to the compact root font size so overriding the root
+ * font scales the complete compact UI coherently.
+ * ================================================================== */
+.compact windowcontrols {
+  padding: 0;
+  border-spacing: 2px;
+}
+.compact windowcontrols > button.windowcontrol-button {
+  min-width: 16px;
+  min-height: 16px;
+  padding: 1px;
+  border-radius: 999px;
+  font-size: var(--dtk-caption-size);
+}
+.compact windowcontrols > button.windowcontrol-button > image {
+  padding: 1px;
+  -gtk-icon-size: 12px;
+}
+.compact box.start, .compact box.end,
+.compact .start, .compact .end {
+  padding: 1px;
+}
+.compact headerbar.default-decoration, .compact .default-decoration {
+  min-height: 26px;
+  padding: 2px 4px;
+}
+.compact headerbar.titlebar, .compact .titlebar {
+  min-height: var(--dtk-headerbar-min-height);
+}
+.compact windowtitle {
+  min-height: 0;
+}
+.compact windowtitle .title, .compact headerbar .title, .compact .titlebar .title {
+  font-size: var(--dtk-heading-size);
+  padding-left: 4px;
+  padding-right: 4px;
+}
+.compact windowtitle .subtitle, .compact headerbar .subtitle, .compact .titlebar .subtitle {
+  font-size: var(--dtk-caption-size);
+  padding-left: 4px;
+  padding-right: 4px;
+}
+.compact headerbar button.image-button, .compact headerbar menubutton > button,
+.compact toolbarview > .top-bar button.image-button,
+.compact toolbarview > .top-bar menubutton > button {
+  min-width: var(--dtk-button-image-min-size);
+  min-height: var(--dtk-control-min-height);
+  padding: var(--dtk-control-padding-y) var(--dtk-button-image-padding-x);
+}
+.compact button {
+  padding: var(--dtk-control-padding-y) var(--dtk-control-padding-x) !important;
+  min-height: var(--dtk-control-min-height) !important;
+  min-width: var(--dtk-control-min-width) !important;
+  border-radius: var(--dtk-control-radius) !important;
+  font-size: var(--dtk-small-font-size);
+}
+.compact button.flat, .compact button.suggested-action, .compact button.destructive-action,
+.compact button.opaque, .compact button.image-text-button, .compact button.arrow-button {
+  padding: var(--dtk-control-padding-y) var(--dtk-button-image-padding-x) !important;
+  min-height: var(--dtk-control-min-height) !important;
+  border-radius: var(--dtk-control-radius) !important;
+}
+.compact button.text-button {
+  padding-left: var(--dtk-button-text-padding-x) !important;
+  padding-right: var(--dtk-button-text-padding-x) !important;
+}
+.compact button.image-button {
+  padding-left: var(--dtk-button-image-padding-x) !important;
+  padding-right: var(--dtk-button-image-padding-x) !important;
+  min-width: var(--dtk-button-image-min-size) !important;
+  min-height: var(--dtk-control-min-height) !important;
+}
+.compact button.pill, .compact button.large-button {
+  padding: 0.25rem 1rem !important;
+  border-radius: 9999px !important;
+}
+.compact button.circular {
+  min-width: 24px !important;
+  min-height: 24px !important;
+  padding: 0 !important;
+  border-radius: 9999px !important;
+}
+.compact button.image-text-button > box { border-spacing: 0.16667rem; }
+.compact button.image-text-button > box > label { padding-left: 0; padding-right: 0; }
+.compact menubutton > button {
+  min-height: var(--dtk-control-min-height);
+  padding: var(--dtk-control-padding-y) var(--dtk-control-padding-x);
+  border-radius: var(--dtk-control-radius);
+}
+.compact menubutton.pill > button {
+  padding: 0.25rem 1rem;
+  border-radius: 9999px;
+}
+.compact menubutton.circular > button {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border-radius: 9999px;
+}
+.compact entry, .compact spinbutton {
+  min-height: var(--dtk-entry-min-height) !important;
+  padding-left: var(--dtk-entry-padding-x) !important;
+  padding-right: var(--dtk-entry-padding-x) !important;
+  border-radius: var(--dtk-entry-radius) !important;
+  font-size: var(--dtk-body-size);
+}
+.compact entry { padding-top: 0 !important; padding-bottom: 0 !important; }
+.compact spinbutton {
+  min-width: var(--dtk-spin-min-width) !important;
+  min-height: var(--dtk-spin-min-height) !important;
+  padding-top: var(--dtk-spin-padding-y) !important;
+  padding-bottom: var(--dtk-spin-padding-y) !important;
+  padding-left: var(--dtk-spin-padding-x) !important;
+  padding-right: var(--dtk-spin-padding-x) !important;
+}
+.compact entry.small, .compact spinbutton.small, .compact entry.small.search {
+  min-height: 20px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+.compact entry > image.left { margin-right: 3px; }
+.compact entry > image.right { margin-left: 3px; }
+.compact dropdown {
+  min-height: var(--dtk-dropdown-min-height) !important;
+  padding: var(--dtk-control-padding-y) var(--dtk-control-padding-x) !important;
+  border-radius: var(--dtk-control-radius) !important;
+  font-size: var(--dtk-body-size);
+}
+.compact dropdown.pill { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
+.compact toggle-group {
+  padding: 1px;
+  border-radius: var(--dtk-control-radius);
+}
+.compact toggle-group > button.toggle, .compact button.toggle {
+  padding: 1px 4px !important;
+  min-width: 16px !important;
+  min-height: 18px !important;
+  border-radius: 3px !important;
+  font-size: var(--dtk-small-font-size);
+}
+.compact toggle-group.icons button.toggle { min-width: 24px !important; padding: 2px !important; }
+.compact toggle-group.labels button.toggle, .compact toggle-group.both button.toggle {
+  padding: 1px 5px !important;
+}
+.compact checkbutton { padding: 2px; }
+.compact checkbutton.text-button { padding: 2px 4px; }
+.compact switch { border-radius: 999px; }
+.compact scale { padding: 6px; }
+.compact progressbar, .compact levelbar {
+  min-width: var(--dtk-progress-min-width);
+  min-height: var(--dtk-progress-min-height);
+}
+.compact levelbar.horizontal trough > block, .compact .horizontal > trough > block { min-height: 6px; }
+.compact list.boxed-list, .compact .boxed-list { border-radius: var(--dtk-card-radius); }
+.compact list.boxed-list-separate > row {
+  margin-bottom: 6px;
+  border-radius: var(--dtk-card-radius);
+}
+.compact row.action-row, .compact row.entry-row, .compact row.switch-row,
+.compact row.spin-row, .compact row.combo-row, .compact row.expander-row,
+.compact .expander-row-header, .compact row.button-row, .compact .action-row-box {
+  min-height: var(--dtk-row-min-height);
+  padding: var(--dtk-row-padding-y) var(--dtk-row-padding-x);
+}
+.compact row.button-row > box, .compact .button-row > box { min-height: 0; border-spacing: var(--dtk-spacing); }
+.compact row .title, .compact row.action-row .title, .compact row.entry-row .title,
+.compact row.expander-row .title, .compact row.combo-row .title, .compact row.switch-row .title {
+  font-size: var(--dtk-body-size);
+}
+.compact row .subtitle, .compact row.action-row .subtitle, .compact row.entry-row .subtitle,
+.compact row.expander-row .subtitle, .compact row.combo-row .subtitle, .compact row.switch-row .subtitle {
+  font-size: var(--dtk-caption-size);
+}
+.compact row.entry > box.header, .compact row.entry-row > box.header {
+  min-height: var(--dtk-row-min-height);
+  margin-left: 4px;
+  margin-right: 4px;
+  border-spacing: 0;
+}
+.compact row.entry > box.header > .editable-area, .compact row.entry-row > box.header > .editable-area {
+  padding: 0 4px;
+}
+.compact .editable-area { padding: 0 4px; }
+.compact .prefixes, .compact .suffixes { border-spacing: 4px; }
+.compact .prefix, .compact .suffix { margin: 3px; }
+.compact .prefix { margin-bottom: 0; }
+.compact .suffix { margin-top: 0; }
+.compact row.combo-row dropdown {
+  min-height: 20px !important;
+  padding: 1px 2px !important;
+  border-radius: var(--dtk-control-radius) !important;
+  font-size: var(--dtk-caption-size);
+  font-weight: 500;
+}
+.compact row.spin spinbutton { min-height: 18px !important; min-width: 0 !important; }
+.compact row.spin spinbutton > button.image-button.up,
+.compact row.spin spinbutton > button.image-button.down {
+  min-width: 22px;
+  min-height: 22px;
+  margin: 2px 1px;
+  padding: 1px;
+}
+.compact row.expander-row .expander-row-child { padding: 1px; }
+.compact row.entry > box.header > .editable-area > .edit-icon,
+.compact row.entry > box.header > .editable-area > .indicator {
+  min-width: 20px;
+  min-height: 20px;
+  padding: 3px;
+}
+.compact .expander-row-header, .compact row.expander-row .expander-row-header {
+  min-height: var(--dtk-row-min-height);
+  padding: var(--dtk-row-padding-y) var(--dtk-row-padding-x);
+}
+.compact .entry-row-title { font-size: var(--dtk-caption-size); }
+.compact .preferences-group-header { min-height: 26px; padding: 0; }
+.compact preferencesgroup > box.header:not(.single-line) { margin-bottom: 4px; }
+.compact preferencesgroup > box.labels { border-spacing: 4px; }
+.compact preferencesgroup > box.single-line, .compact box.single-line { min-height: 26px; }
+.compact .preferences-page-content { padding: 8px 6px; }
+.compact .navigation-sidebar {
+  padding-top: 3px;
+  padding-bottom: 2px;
+}
+.compact .navigation-sidebar > row {
+  min-height: var(--dtk-sidebar-row-min-height);
+  padding: 0 6px;
+  margin: 0 3px 1px;
+  border-radius: 6px;
+}
+.compact listview.navigation-sidebar row { margin-bottom: 1px !important; }
+.compact listview.navigation-sidebar row > * { padding: 3px 0 3px 2px !important; }
+.compact .sidebar-pane > .navigation-sidebar { padding-top: 2px; padding-bottom: 2px; }
+.compact .navigation-sidebar > .header > box { margin: 3px; }
+.compact .navigation-sidebar > .header > box > .heading { margin: 3px; }
+.compact .sidebar { padding: var(--dtk-spacing); }
+.compact separator.spacer.horizontal { min-width: 0.5rem; }
+.compact separator.spacer.vertical { min-height: 0.5rem; }
+.compact .title-box { border-spacing: 1px; }
+.compact .shortcut-row { padding: 3px 6px; min-height: 24px; }
+.compact .shortcuts-search-results, .compact shortcuts-search-results {
+  margin: 6px;
+  border-spacing: 8px;
+}
+.compact .device-view { margin: 1px; padding: 4px; border-radius: 8px; }
+.compact .server-list-button, .compact .sidebar-button { min-width: 20px; min-height: 20px; margin-top: 1px; margin-bottom: 1px; }
+.compact .emoji-toolbar { padding: 2px; border-spacing: 2px; }
+.compact .emoji-toolbar > button { min-width: 24px; min-height: 24px; padding: 1px; }
+.compact .emoji-completion-row { padding: 3px 6px; }
+.compact .dropdown-searchbar, .compact .combo-searchbar, .compact .emoji-searchbar { padding: 2px; }
+.compact .message-area { padding: 10px 8px 4px 8px; border-spacing: 6px; }
+.compact .message-area.has-heading.has-body { border-spacing: 4px; }
+.compact .message-area.has-heading.has-body > .child { margin-top: 3px; }
+.compact .response-area { padding: 6px 8px 8px 8px; border-spacing: 4px; }
+.compact .response-area > button {
+  min-width: 44px;
+  min-height: 20px;
+  padding: 2px 8px;
+  border-radius: var(--dtk-card-radius);
+}
+.compact .dialog-action-area { margin: 3px; padding: 3px; border-spacing: 4px; }
+.compact .dialog-action-box { padding: 3px; }
+.compact .dialog-vbox { border-spacing: 4px; }
+.compact .dialog-vbox > box > box:not(.dialog-action-area) { margin: 4px; }
+.compact .heading-bin, .compact .body, .compact .child { padding-left: 8px; padding-right: 8px; }
+.compact .main-page > viewport > clamp > box, .compact .subpage > viewport > clamp > box {
+  margin: 6px;
+  border-spacing: var(--dtk-spacing);
+}
+.compact .navigation-box { margin-top: 2px; border-spacing: 3px; }
+.compact .navigation-box > button { padding: 1px 6px; min-height: 18px; }
+.compact popover > contents {
+  padding: var(--dtk-popover-padding);
+  border-radius: var(--dtk-popover-radius);
+}
+.compact popover.menu > contents { padding: 3px; min-width: 96px; }
+.compact popover.menu modelbutton {
+  padding: 0 6px;
+  min-height: 26px;
+  min-width: 32px;
+  border-radius: 5px;
+  font-size: var(--dtk-body-size);
+}
+.compact popover.menu accelerator { margin-left: 8px; }
+.compact popover.menu separator { margin: 3px 0; }
+.compact popover.menu label.menu-section-title { font-size: var(--dtk-caption-size); padding: 2px 6px; }
+.compact modelbutton { padding: 3px 6px; min-height: 18px; border-radius: var(--dtk-control-radius); }
+.compact dropdownlist { padding: 2px; }
+.compact box.preferences-dialog, .compact box.shortcuts-dialog, .compact box.about,
+.compact box.alert-dialog, .compact box.message-dialog {
+  padding: 8px;
+  border-radius: var(--dtk-dialog-radius);
+}
+.compact centerbox.preferences-dialog-header, .compact centerbox.shortcuts-dialog-header {
+  padding: 3px 8px;
+  min-height: 32px;
+}
+.compact box.preferences-dialog-header, .compact box.shortcuts-dialog-header { padding: 3px 8px; }
+.compact .preferences-dialog-header .title, .compact .shortcuts-dialog-header .title {
+  font-size: var(--dtk-heading-size);
+  padding-left: 4px;
+  padding-right: 4px;
+}
+.compact button.app-version { padding: 2px 10px; font-size: var(--dtk-small-font-size); }
+.compact button.dialog-close-button { min-width: 20px; min-height: 20px; padding: 2px; }
+.compact button.dialog-close-button > image { padding: 2px; -gtk-icon-size: 14px; }
+.compact messagedialog .message-area, .compact dialog.alert .message-area {
+  padding: 12px 8px 4px 8px;
+  border-spacing: 6px;
+}
+.compact messagedialog .response-area, .compact dialog.alert .response-area {
+  padding: 6px 8px 8px 8px;
+  border-spacing: 4px;
+}
+.compact box.shortcuts-dialog-content { padding: 6px; }
+.compact box.shortcut-row { padding: 4px 6px; border-radius: 6px; }
+.compact label.shortcut-accelerator { padding: 1px 4px; border-radius: 4px; }
+.compact statuspage { padding: 8px 6px; }
+.compact statuspage .title { font-size: var(--dtk-title-2-size); }
+.compact statuspage .description { font-size: var(--dtk-body-size); }
+.compact tabbar .box { padding: 0; }
+.compact tabbar .start-action, .compact tabbar .end-action { padding: 2px 3px; }
+.compact tabbar .box .start-action, .compact tabbar .box .end-action { padding: 2px; min-height: 18px; }
+.compact tabbar .single-tab tab { padding: var(--dtk-tab-padding); }
+.compact tabbar .tab-unpin-icon { margin: 3px; min-width: 18px; min-height: 18px; }
+.compact .overview .new-tab-button, .compact .new-tab-button { margin: 6px; }
+.compact .badge { min-width: 14px; min-height: 14px; padding: 1px 4px; }
+.compact .dot { min-width: 6px; min-height: 6px; }
+.compact viewswitcher button, .compact viewswitcherbar button { min-height: 24px; padding: 2px 5px; }
+.compact viewswitcherbar, .compact .viewswitcher-bar { padding: 2px 4px; }
+.compact toolbar, .compact .toolbar { padding: var(--dtk-toolbar-padding); border-spacing: var(--dtk-spacing); }
+.compact actionbar { padding: 3px; min-height: 30px; }
+.compact frame { padding: 3px; border-radius: var(--dtk-card-radius); }
+.compact textview { padding: 2px; border-radius: var(--dtk-entry-radius); min-height: 24px; }
+.compact notebook > header > tabs > tab { min-height: 18px; padding: 1px 5px; }
+.compact notebook > header.top > tabs > tab { padding-bottom: 2px; }
+.compact notebook > header.bottom > tabs > tab { padding-top: 2px; }
+.compact notebook > header.top, .compact notebook > header.bottom { padding-left: 2px; padding-right: 2px; }
+.compact calendar .day-number { padding: 2px; }
+.compact paned.wide > separator { min-width: 6px; min-height: 6px; }
+.compact paned.horizontal > separator { min-width: 3px; }
+.compact paned.vertical > separator { min-height: 3px; }
+.compact button.osd, .compact menubutton.osd > button { min-width: 26px; min-height: 26px; }
+.compact .wide { padding-left: 10px; padding-right: 10px; }
+.compact .narrow { padding: 2px 10px; }
+.compact .has-drag-handle { min-height: 18px; }
+.compact .start-action, .compact .end-action { padding: 2px; }
+.compact .top, .compact .bottom, .compact .left, .compact .right { padding: 1px; }
+.compact .app-notification { padding: 6px; border-spacing: 6px; }
+
+.compact tabbar { min-height: var(--dtk-tabbar-min-height); }
+tabbar { min-height: var(--dtk-tabbar-min-height); }
+
+.compact row.combo-row { padding-left: 2px; padding-right: 2px; }
+.compact row.combo-row .title { font-size: 0.92rem; }
+.compact row.combo-row dropdown { padding: 0 1px !important; font-size: 0.70rem; }
+.compact dropdown arrow.dropdown-arrow, .compact .dropdown-arrow {
+  min-width: 10px;
+  min-height: 10px;
+  padding: 0;
+}
+
+.compact button.small, .compact button.small-button, .compact .small-button {
+  padding: 2px 6px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  border-radius: 6px !important;
+}
+.compact entry.small, .compact spinbutton.small {
+  min-height: 20px !important;
+  padding-top: 1px !important;
+  padding-bottom: 1px !important;
+}
+
+.compact row, .compact listboxrow {
+  padding-top: var(--dtk-row-padding-y);
+  padding-bottom: var(--dtk-row-padding-y);
+  padding-left: var(--dtk-row-padding-x);
+  padding-right: var(--dtk-row-padding-x);
+  min-height: var(--dtk-row-min-height);
+}
+.compact headerbar, .compact .titlebar {
+  min-height: var(--dtk-headerbar-min-height);
+  padding: var(--dtk-headerbar-padding-y) var(--dtk-headerbar-padding-x);
+}
+
+.compact .preferences-page-content { padding: 8px 4px; }
+
+/* Upstream libadwaita dialog/alert sheet geometry adapted for DTK. */
+dialog > *, dialog.alert > * {
+  border-radius: var(--dtk-dialog-radius);
+}
+dialog.alert, dialog.alert > * {
+  border-radius: var(--dtk-alert-dialog-radius);
+}
+dialog.bottom-sheet {
+  border-radius: var(--dtk-dialog-radius) var(--dtk-dialog-radius) 0 0;
+}
+dialog.alert.bottom-sheet {
+  border-radius: var(--dtk-alert-dialog-radius) var(--dtk-alert-dialog-radius) 0 0;
+}
+box.alert-dialog, box.message-dialog {
+  padding: 0;
+}
+box.alert-dialog > box.message-area {
+  padding: 32px 0 9px 0;
+  border-spacing: 24px;
+}
+box.alert-dialog > box.message-area.has-heading.has-body {
+  border-spacing: 10px;
+}
+box.alert-dialog > box.message-area > .heading-bin,
+box.alert-dialog > box.message-area > .body,
+box.alert-dialog > box.message-area > .child {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+box.alert-dialog > box.message-area.has-heading.has-body > .child {
+  margin-top: 8px;
+}
+box.alert-dialog > box.response-area {
+  padding: 12px 24px 24px 24px;
+  border-spacing: 12px;
+}
+box.alert-dialog > box.response-area > button {
+  min-height: 24px;
+  min-width: 60px;
+  padding: 10px 20px;
+  border-radius: var(--dtk-card-radius);
+}
+.short box.alert-dialog > box.message-area,
+.short dialog.alert box.message-area {
+  padding-top: 24px;
+  border-spacing: 18px;
+}
+.short box.alert-dialog > box.message-area > .heading-bin,
+.short box.alert-dialog > box.message-area > .body,
+.short box.alert-dialog > box.message-area > .child,
+.short dialog.alert .message-area > .heading-bin,
+.short dialog.alert .message-area > .body,
+.short dialog.alert .message-area > .child {
+  padding-left: 18px;
+  padding-right: 18px;
+}
+.short box.alert-dialog > box.message-area.has-heading.has-body,
+.short dialog.alert box.message-area.has-heading.has-body {
+  border-spacing: 6px;
+}
+.short box.alert-dialog > box.response-area,
+.short dialog.alert .response-area {
+  padding: 9px 18px 18px 18px;
+}
+.short box.alert-dialog > box.response-area > button,
+.short dialog.alert .response-area > button {
+  min-width: 0;
+  padding: 8px 16px;
+}
+.compact box.alert-dialog > box.message-area,
+.compact dialog.alert box.message-area {
+  padding: 12px 0 4px 0;
+  border-spacing: 6px;
+}
+.compact box.alert-dialog > box.message-area.has-heading.has-body,
+.compact dialog.alert box.message-area.has-heading.has-body {
+  border-spacing: 4px;
+}
+.compact box.alert-dialog > box.message-area > .heading-bin,
+.compact box.alert-dialog > box.message-area > .body,
+.compact box.alert-dialog > box.message-area > .child,
+.compact dialog.alert .message-area > .heading-bin,
+.compact dialog.alert .message-area > .body,
+.compact dialog.alert .message-area > .child {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.compact box.alert-dialog > box.message-area.has-heading.has-body > .child,
+.compact dialog.alert .message-area.has-heading.has-body > .child {
+  margin-top: 3px;
+}
+.compact box.alert-dialog > box.response-area,
+.compact dialog.alert .response-area {
+  padding: 4px 8px 8px 8px;
+  border-spacing: 6px;
+}
+.compact box.alert-dialog > box.response-area > button,
+.compact dialog.alert .response-area > button {
+  min-height: 24px;
+  min-width: 0;
+  padding: 4px 10px;
+  border-radius: var(--dtk-card-radius);
+}
+
+.compact box.alert-dialog, .compact box.message-dialog { padding: 0; }

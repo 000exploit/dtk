@@ -1,0 +1,9 @@
+@define-color borders #ffffff;
+@define-color border_color #ffffff;
+@define-color window_fg_color #ffffff;
+.dim-label { opacity: 0.9; }
+.card { border: 2px solid @borders; }
+button { border-width: 2px; }
+entry, spinbutton, dropdown, textview { border-width: 2px; }
+windowcontrols > button > image { box-shadow: inset 0 0 0 1px @border_color; }
+windowtitle .title, headerbar .title { padding-left: 12px; padding-right: 12px; }

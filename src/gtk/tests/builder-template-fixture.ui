@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <template class="BuilderResTestWidget" parent="GtkBox">
+    <property name="orientation">vertical</property>
+    <property name="spacing">5</property>
+    <binding name="title">
+      <closure type="gchararray" function="builder_test_wrap">
+        <constant type="gchararray">init</constant>
+      </closure>
+    </binding>
+    <child>
+      <object class="GtkLabel" id="title_label">
+        <property name="label" bind-source="BuilderResTestWidget" bind-property="title" bind-flags="sync-create"/>
+      </object>
+    </child>
+    <child>
+      <object class="GtkButton" id="action_button">
+        <property name="label">Press</property>
+        <signal name="clicked" handler="on_action_clicked"/>
+      </object>
+    </child>
+  </template>
+</interface>

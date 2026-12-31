@@ -1,0 +1,76 @@
+/* fixture comment: must not survive compilation */
+@define-color brand #123456;
+@define-color derived @brand;
+@define-color halfred alpha(#ff0000, 50%);
+@define-color foldedmix mix(#ff0000, #0000ff, 0.5);
+
+@keyframes compiled-pulse {
+  from { opacity: 0; background-color: #010203; }
+  50%, 75% { opacity: 0.5; }
+  to { opacity: 1; background-color: @brand; }
+}
+
+box.compiled-parent {
+  color: #abcdef;
+  background-color: @derived;
+  --pad: calc(4px + 2px * 2);
+  --fg: @brand;
+  border-color: @halfred;
+  border-radius: calc(2px * 3);
+  min-width: clamp(10px, 30px, 40px);
+  min-height: max(12px, 8px);
+  padding: calc(var(--pad) + 1px);
+  opacity: calc(0.25 * 2);
+}
+
+box.compiled-anim {
+  animation: compiled-pulse 200ms linear 0s 1 normal both;
+}
+
+box.compiled-math {
+  --b: 20px;
+  min-width: max(calc(var(--b) - 2px), 10px);
+  min-height: clamp(5px, calc(var(--b) * 2), 30px);
+  margin-top: calc(-(var(--b)));
+  margin-left: calc(-1 * (var(--b) / 4));
+  border-radius: min(calc(var(--b) + 4px), 18px);
+  border-top-width: 1px;
+  border-bottom-width: 1px;
+  border-top-color: darker(@brand);
+  border-bottom-color: lighter(@brand);
+  background-color: color-mix(in srgb, @brand 50%, #ffffff);
+}
+
+box.compiled-parent > button.compiled-child:not(.skip) {
+  color: var(--fg, #ff00ff);
+  background-color: color-mix(in srgb, #ff0000 25%, #0000ff);
+  border-color: shade(@brand, 0.5);
+  border-width: 2px;
+  margin: 3px 4px;
+}
+
+button.compiled-child.compiled-important {
+  color: #111111;
+  color: #222222 !important;
+  color: #333333;
+  font-family: red;
+  unknown-prop: keep raw value;
+  padding-left: 7px;
+}
+
+box.compiled-shadow {
+  color: #112233;
+  box-shadow: 0 1px 3px 1px rgba(0, 0, 6, 0.07), inset 0 -1px @brand;
+}
+
+box.compiled-grad {
+  background-image: linear-gradient(to top, @brand 20%, #ffffff 90%);
+}
+
+box.compiled-outline {
+  outline: 1px solid @derived;
+}
+
+box.compiled-corners {
+  border-radius: 12px 4px 6px 0;
+}

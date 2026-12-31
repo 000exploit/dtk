@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/org/dtk/gtk/theme">
+    <file compressed="true">palette.dtkcss</file>
+    <file compressed="true">base-tokens-dark.dtkcss</file>
+    <file compressed="true">base-tokens-light.dtkcss</file>
+    <file compressed="true">adw-tokens-dark.dtkcss</file>
+    <file compressed="true">adw-tokens-light.dtkcss</file>
+    <file compressed="true">base.dtkcss</file>
+    <file compressed="true">adw.dtkcss</file>
+    <file compressed="true">high-contrast.dtkcss</file>
+  </gresource>
+  <gresource prefix="/org/gtk/libgtk/icons">
+    <file>icons/hicolor/scalable/actions/go-previous-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/go-next-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/go-home-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/input-keyboard-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/camera-photo-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/system-software-install-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/document-save-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/document-revert-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/edit-delete-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/drive-removable-media-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/drive-harddisk-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/system-file-manager-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/utilities-terminal-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/preferences-system-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/checkbox-checked-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/dialog-information-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/audio-x-generic-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/system-shutdown-symbolic.svg</file>
+    <file>icons/hicolor/scalable/actions/accessories-text-editor-symbolic.svg</file>
+  </gresource>
+</gresources>

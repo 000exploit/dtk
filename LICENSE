@@ -1,0 +1,16 @@
+DTK licensing overview
+
+DTK libraries and headers are free software licensed under
+LGPL-2.1-or-later. See the SPDX-License-Identifier: LGPL-2.1-or-later headers
+in source files. Full license text:
+https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt
+
+- Bundled third-party components retain their own licenses, indicated in
+  their source files (for example MIT for miniz and libdeflate).
+
+- Optional external dependencies (GnuTLS, mbedTLS, FreeType, Fontconfig,
+  ALSA, PipeWire, libjpeg, libwebp, libtiff, libdrm, libffi, pcre2) are not
+  part of DTK and remain under their respective licenses.
+
+See THIRD_PARTY_NOTICES.md for vendored third-party components, their
+copyright holders, licenses, and where the upstream license texts are kept.

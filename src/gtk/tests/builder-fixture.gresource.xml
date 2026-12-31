@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/org/dtk/builder-test">
+    <file compressed="true">builder-fixture.dtkui</file>
+    <file compressed="true">builder-fixture-source.ui</file>
+    <file compressed="true">builder-template-fixture.dtkui</file>
+    <file compressed="true">builder-expression-fixture.dtkui</file>
+  </gresource>
+</gresources>

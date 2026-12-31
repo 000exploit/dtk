@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/moe/ekusu/sprogskole/icons">
+    <file>scalable/actions/foo-symbolic.svg</file>
+    <file>scalable/apps/foo.svg</file>
+    <file>direct-star.svg</file>
+  </gresource>
+  <gresource prefix="/org/dtk/icon-test/icons">
+    <file>hicolor/scalable/actions/wrapped-symbolic.svg</file>
+  </gresource>
+</gresources>

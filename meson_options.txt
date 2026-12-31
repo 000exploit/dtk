@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: LGPL-2.1-or-later
+option('core-backend', type: 'combo', choices: ['dtk', 'system'], value: 'dtk',
+  description: 'GLib/GObject implementation: DTK built-in libraries or host system glib-2.0/gobject-2.0')
+option('gio-backend', type: 'combo', choices: ['dtk', 'system'], value: 'dtk',
+  description: 'GIO implementation: DTK built-in library or host system gio-2.0 (system requires core-backend=system)')
+option('compat_system_glib', type: 'boolean', value: false,
+  description: 'Build and run the compatibility tests against system GLib/GObject/GIO instead of DTK libraries')
+option('tls', type: 'combo', choices: ['disabled', 'gnutls', 'mbedtls', 'auto'], value: 'disabled',
+  description: 'Optional TLS backend for DTK GIO (disabled: no TLS dependencies; gnutls: require GnuTLS; mbedtls: require mbedTLS; auto: prefer GnuTLS, else mbedTLS if found)')
+option('tests', type: 'boolean', value: true,
+  description: 'Build tests')
+option('sysprof', type: 'feature', value: 'disabled',
+  description: 'Optional Sysprof capture instrumentation via sysprof-capture-4 (disabled: no dependency, symbols or code; enabled: required; auto: use if found)')
+option('sysprof-tool', type: 'feature', value: 'auto',
+  description: 'Build the optional dtk-sysprof capture reader/merger/recorder (auto: only with -Dsysprof=enabled|auto; enabled: always if sysprof-capture-4 is found; disabled: never)')
+option('graphics', type: 'boolean', value: true,
+  description: 'Build DTK paint/GSK/GDK/GTK layers (requires DTK GLib/GObject/GIO)')
+option('shell', type: 'feature', value: 'enabled',
+  description: 'Build the optional DtkShell/DtkShellWindow module into libgtk-4')
+option('osk', type: 'feature', value: 'enabled',
+  description: 'Build the optional DtkVirtualKeyboard module into libgtk-4')
+option('library-names', type: 'combo', choices: ['upstream', 'dtk'], value: 'upstream',
+  description: 'Installed library basenames/SONAMEs: upstream (glib-2.0/gobject-2.0/gio-2.0/gtk-4/vte-2.91-gtk4) or dtk (dlib-2.0/dobject-2.0/dio-2.0/dtk-4/vte-2.91-dtk4); headers and pkg-config names stay unchanged')
+option('vte', type: 'boolean', value: true,
+  description: 'Build the libvte-2.91-gtk4 compatible terminal widget (skipped when graphics=false)')
+option('sourceview', type: 'boolean', value: true,
+  description: 'Build the gtksourceview-5 compatible GtkSourceBuffer/View/Completion library with syntax highlighting (skipped when graphics=false)')
+option('wayland', type: 'boolean', value: true,
+  description: 'Build the internal DTK Wayland client transport under src/gdk/wayland')
+option('backend-wayland', type: 'boolean', value: true,
+  description: 'Compile the Wayland GDK backend (requires -Dwayland=true)')
+option('backend-drm', type: 'boolean', value: false,
+  description: 'Compile the DRM/KMS GDK backend (requires libdrm development files)')
+option('docs', type: 'boolean', value: false,
+  description: 'Build gtk-doc reference documentation from header annotations (requires gtk-doc tools)')
+option('hardening', type: 'boolean', value: true,
+  description: 'Enable compiler/linker memory-hardening flags (stack protector, FORTIFY_SOURCE, RELRO/NOW, noexecstack)')
+option('freetype', type: 'feature', value: 'disabled',
+  description: 'Compile optional FreeType runtime font backend in dtk-fonts (embedded atlas is always built)')
+option('fontconfig', type: 'feature', value: 'disabled',
+  description: 'Compile optional Fontconfig system font enumeration/resolution in dtk-fonts (requires freetype)')
+option('font-regular', type: 'string', value: '',
+  description: 'Regular proportional font file for the embedded atlas (default: auto-detect Adwaita Sans)')
+option('font-italic', type: 'string', value: '',
+  description: 'Italic proportional font file for the embedded atlas (default: auto-detect Adwaita Sans Italic; empty result uses synthetic italic)')
+option('font-bold', type: 'string', value: '',
+  description: 'Optional separate bold proportional font file (default: use variable weight axis of regular / regular)')
+option('font-mono', type: 'string', value: '',
+  description: 'Monospace regular font file for the embedded atlas (default: auto-detect Adwaita Mono)')
+option('font-mono-bold', type: 'string', value: '',
+  description: 'Monospace bold font file (default: auto-detect Adwaita Mono Bold)')
+option('font-mono-italic', type: 'string', value: '',
+  description: 'Monospace italic font file (default: auto-detect Adwaita Mono Italic)')
+option('font-mono-bold-italic', type: 'string', value: '',
+  description: 'Monospace bold italic font file (default: auto-detect Adwaita Mono Bold Italic)')
+option('font-fallback', type: 'string', value: '',
+  description: 'Colon-separated fallback font files for missing symbol codepoints (default: auto-detect Noto Sans Symbols/Mono and DejaVu Sans Mono)')
+option('font-compress', type: 'boolean', value: true,
+  description: 'Compress embedded font atlas entries in GResource with zlib')
+option('media', type: 'boolean', value: true,
+  description: 'Build the portable DTK media toolkit core (libdtk-media-1)')
+option('media-alsa', type: 'feature', value: 'auto',
+  description: 'Compile the ALSA audio sink backend in libdtk-media-1 (pkg-config alsa)')
+option('media-pipewire', type: 'feature', value: 'auto',
+  description: 'Compile the PipeWire audio sink backend in libdtk-media-1 (pkg-config libpipewire-0.3)')
+option('media-jpeg', type: 'feature', value: 'auto',
+  description: 'Prefer system libjpeg for JPEG decoding in libdtk-media-1 (stb_image fallback when disabled/not found)')
+option('media-webp', type: 'feature', value: 'auto',
+  description: 'Compile optional WebP image decoding in libdtk-media-1 (pkg-config libwebp)')
+option('media-tiff', type: 'feature', value: 'auto',
+  description: 'Compile optional TIFF image decoding in libdtk-media-1 (pkg-config libtiff-4)')
