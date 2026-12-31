@@ -11,6 +11,12 @@ project('dtk-glib', 'c',
     'default_library=both',
   ])
 
+vapi_datadir = get_option('datadir') / 'vala' / 'vapi'
+vapi_installed_vapidir = vapi_datadir
+if not vapi_datadir.startswith('/')
+  vapi_installed_vapidir = '${prefix}/' + vapi_datadir
+endif
+
 cc = meson.get_compiler('c')
 # GNU ifunc attribute support is probed because some cross toolchains
 # (e.g. GCC/Clang targeting *-linux-musl) reject it even on ELF Linux.
@@ -396,6 +402,7 @@ else
   if get_option('media')
     subdir('src/media')
   endif
+  subdir('src/vala')
 
   # ---------------------------------------------------------------------
   # Optional real gtk-doc target (-Ddocs=true).  No documentation tree is

@@ -270,7 +270,13 @@ pkg.generate(libgtk4,
   version: '4.24.0',
   requires: ['glib-2.0', 'gobject-2.0', 'gio-2.0'],
   subdirs: ['gtk-4.0', 'pango-1.0'],
-  variables: ['dtkbuilder_compiled=1'],
+  variables: [
+    'dtkbuilder_compiled=1',
+    'vapidir=' + vapi_installed_vapidir,
+  ],
+  uninstalled_variables: [
+    'vapidir=' + join_paths(meson.project_build_root(), 'src', 'vala'),
+  ],
   libraries_private: _gtk4_private_libs)
 
 # Public headers: src/gtk/gtk/*.h -> include/gtk-4.0/gtk/*.h

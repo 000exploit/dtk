@@ -145,6 +145,10 @@ pkg.generate(libdtk_media,
   requires: ['glib-2.0', 'gobject-2.0', 'gio-2.0'],
   requires_private: media_private_requires,
   subdirs: 'dtk-media-1',
+  variables: ['vapidir=' + vapi_installed_vapidir],
+  uninstalled_variables: [
+    'vapidir=' + join_paths(meson.project_build_root(), 'src', 'vala'),
+  ],
   libraries_private: ['-lm', '-lpthread'])
 
 install_subdir('include',

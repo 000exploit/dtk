@@ -17,6 +17,7 @@ ABI-compatible with them, so applications must be built from source against it.
 ## Features
 
 - GLib, GObject, GIO, GTK 4, libadwaita, VTE, GtkSourceView and media
+- Vala VAPIs for GTK 4, libadwaita, VTE, GtkSourceView, DTK extensions and `libdtk-media-1`
 - Wayland (without libwayland), DRM/KMS and headless backends
 - CPU rendering, with SIMD paths for ARM and x86
 - Compact layout for small screens
